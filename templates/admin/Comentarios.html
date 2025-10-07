@@ -1,0 +1,29 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<a href="{{ url_for('admin') }}" class="btn-regresar">← Regresar</a>
+
+
+
+
+<div class="Comentarios">
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Mensaje</th>
+            <th>Fecha</th>
+        </tr>
+        {% for mensaje in mensajes %}
+        <tr>
+            <td>{{ mensaje.Nombre }}</td>
+            <td>{{ mensaje.Correo }}</td>
+            <td>{{ mensaje.Telefono }}</td>
+            <td>{{ mensaje.Mensaje }}</td>
+            <td>{{ mensaje.fecha }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,157 @@
+/* ====== Reset suave y tipografía ====== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0e0e0f; /* negro/gris muy oscuro */
+  color: #e8e8e8;
+  line-height: 1.5;
+}
+
+/* ====== Enlace regreso ====== */
+.btn-regresar{
+  display: inline-block;
+  margin: 16px 0 8px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #1a1a1a, #121212);
+  color: #f1f1f1;
+  text-decoration: none;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,.4);
+}
+.btn-regresar:hover{
+  transform: translateY(-1px);
+  border-color: #3a3a3a;
+  box-shadow: 0 6px 18px rgba(0,0,0,.5);
+}
+.btn-regresar:focus-visible{
+  outline: 2px solid #b00020;
+  outline-offset: 2px;
+}
+
+/* ====== Contenedor principal del formulario ====== */
+.cuadro-habilidades{
+    margin-top: 20px;
+    margin-bottom: 50px;
+    margin-left: 400px;
+    margin-right: 400px;
+  padding: 20px;
+  max-width: 980px;
+  background:
+    radial-gradient(120% 140% at 50% -20%, #171717 0%, #101011 60%, #0c0c0d 100%),
+    linear-gradient(180deg, #141415, #0d0d0e);
+  border: 1px solid #202022;
+  border-radius: 16px;
+  box-shadow:
+    0 -1px 0 rgba(255,255,255,.03) inset,
+    0 10px 28px rgba(0,0,0,.55),
+    0 -8px 22px rgba(176,0,32,.18) inset; /* brillo rojo muy sutil */
+}
+
+.cuadro-habilidades h1{
+  margin: 0 0 14px;
+  font-size: 1.6rem;
+  letter-spacing: .3px;
+  color: #f0f0f0;
+}
+
+/* ====== Formulario de alta ====== */
+.habilidades form{
+    display: flex;
+    flex-direction: column;
+}
+.habilidades input[type="text"]{
+  width: 100%;
+  padding: 12px 12px;
+  background: #141416;
+  color: #f2f2f2;
+  border: 1px solid #2b2b2e;
+  border-radius: 12px;
+  transition: border-color .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.habilidades input[type="text"]::placeholder{
+  color: #8a8a8f;
+}
+.habilidades input[type="text"]:focus{
+  outline: none;
+  border-color: #b00020;
+  box-shadow: 0 0 0 3px rgba(176,0,32,.25);
+  background: #16161a;
+}
+
+/* Botón principal (reutiliza tu clase existente) */
+.btn-cerrar-sesion{
+  display: inline-block;
+  padding: 12px 14px;
+  background:
+    linear-gradient(180deg, #9a0e20, #7e0b1a);
+  color: #fff;
+  border: 1px solid #a11424;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: .2px;
+  transition: transform .1s ease, box-shadow .12s ease, filter .12s ease, background .12s ease;
+  box-shadow: 0 6px 18px rgba(176,0,32,.25), 0 2px 0 rgba(0,0,0,.35) inset;
+}
+.btn-cerrar-sesion:hover{
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(176,0,32,.34), 0 2px 0 rgba(0,0,0,.35) inset;
+}
+.btn-cerrar-sesion:active{
+  transform: translateY(0);
+}
+.btn-cerrar-sesion:focus-visible{
+  outline: 2px solid #e62a3b;
+  outline-offset: 3px;
+}
+
+/* Que el botón de registrar se ubique a lo ancho en el grid */
+.habilidades input[type="submit"].btn-cerrar-sesion{
+  grid-column: 1 / -1;
+  justify-self: start; /* cámbialo a end si lo quieres a la derecha */
+}
+
+/* ====== Listado de habilidades ====== */
+.columnas{
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0 6px;
+}
+
+.cuadro_columnas{
+  background:
+    linear-gradient(180deg, #161618, #111113);
+  border: 1px solid #242427;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.03) inset,
+    0 10px 24px rgba(0,0,0,.5);
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.cuadro_columnas:hover{
+  transform: translateY(-2px);
+  border-color: #2e2e32;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.04) inset,
+    0 16px 34px rgba(0,0,0,.6);
+}
+
+.titulo_habilidad{
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  color: #f5f5f5;
+}
+.descripcion_habilidad{
+  margin: 0 0 10px;
+  color: #cfcfd4;
+}
+
+/* Con*

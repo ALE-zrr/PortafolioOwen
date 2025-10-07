@@ -1,0 +1,77 @@
+/* ===== Estilo principal: negro/gris con acento rojo oscuro ===== */
+.footer{
+  background:
+    radial-gradient(120% 140% at 50% -20%, #1a1a1a 0%, #0f0f0f 60%, #0b0b0b 100%),
+    linear-gradient(180deg, #151515, #0d0d0d);
+  color: #e8e8e8;
+  border-top: 1px solid #2a2a2a;
+  box-shadow:
+    0 -1px 0 rgba(255,255,255,0.02) inset,
+    0 -6px 18px rgba(139, 0, 0, 0.25) inset; /* brillo rojo sutil */
+  padding: 18px 20px;
+  text-align: center;
+  letter-spacing: .2px;
+  font-size: 0.95rem;
+}
+
+/* Texto dentro del footer */
+.footer p{
+  margin: 0;
+  line-height: 1.6;
+  color: #e6e6e6;
+}
+
+/* Links (si los agregas en el futuro) */
+.footer a{
+  color: #ff4d4d;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(255,77,77,0.35);
+}
+.footer a:hover{
+  color: #ff6666;
+  border-bottom-color: rgba(255,102,102,0.6);
+}
+.footer a:focus-visible{
+  outline: 2px solid #b00020;
+  outline-offset: 2px;
+}
+
+/* Separador sutil arriba del footer (opcional) */
+.footer::before{
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #7a0a0a, #b00020, transparent);
+  opacity: .35;
+  margin: -18px auto 15px; /* compensa el padding top */
+  max-width: 420px;
+  border-radius: 999px;
+}
+
+/* ===== Variante A: acento rojo más intenso ===== */
+.footer--crimson{
+  box-shadow:
+    0 -1px 0 rgba(255,255,255,0.02) inset,
+    0 -10px 22px rgba(176, 0, 32, 0.35) inset;
+}
+.footer--crimson::before{
+  background: linear-gradient(90deg, transparent, #9b111e, #d61f2a, transparent);
+}
+
+/* ===== Variante B: textura “carbon” muy sutil ===== */
+.footer--carbon{
+  background:
+    repeating-linear-gradient(135deg, #111 0 10px, #141414 10px 20px),
+    linear-gradient(180deg, #191919, #0f0f0f);
+}
+
+/* Tamaños responsivos */
+@media (max-width: 480px){
+  .footer{ padding: 14px 12px; font-size: 0.9rem; }
+  .footer::before{ max-width: 260px; margin: -14px auto 12px; }
+}
+
+/* Accesibilidad: respeta reducción de movimiento */
+@media (prefers-reduced-motion: reduce){
+  .footer, .footer::before{ transition: none; }
+}

@@ -1,0 +1,179 @@
+/* ===========================
+   Formulario de Contacto
+   (paleta negro/blanco/rojo)
+=========================== */
+:root{
+  --c-bg: #000;
+  --c-txt: #fff;
+  --c-accent: red;
+  --c-muted: #9aa0a6;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0,0,0,.5);
+  --ring: 0 0 0 3px rgba(255,0,0,.25);
+}
+
+/* Utilidad de accesibilidad para ocultar visualmente */
+.sr-only{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+
+/* Contenedor principal del formulario */
+.cuadro{
+  width: min(900px, 92vw);
+  margin: 60px auto;
+  padding: 28px;
+  background: var(--c-bg);
+  color: var(--c-txt);
+  border: 5px solid var(--c-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Título del formulario */
+.texto_formulario{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-align:center;
+}
+.texto_formulario h1{
+  font-size: clamp(22px, 3.5vw, 36px);
+  margin: 0;
+  letter-spacing: .5px;
+}
+
+/* Agrupaciones en columna */
+.alineacion{
+  display:flex;
+  flex-direction:column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+/* Etiquetas de campos */
+.texto-campos-formulario{
+  font-size: 14px;
+  letter-spacing: .3px;
+  color: var(--c-txt);
+}
+
+/* Campos de entrada */
+.fondo-formulario{
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: var(--c-txt);
+  background: rgba(28,28,28,.35);
+  border: 2px solid var(--c-accent);
+  border-radius: 10px;
+  outline: none;
+  transition: box-shadow .2s ease, transform .05s ease, border-color .2s ease, background-color .2s ease;
+}
+
+/* Placeholders visibles sobre fondo oscuro */
+.fondo-formulario::placeholder{
+  color: var(--c-muted);
+}
+
+/* Altura cómoda para el mensaje */
+textarea.fondo-formulario{
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Estados de foco y hover accesibles */
+.fondo-formulario:hover{
+  background: rgba(28,28,28,.5);
+}
+.fondo-formulario:focus-visible{
+  box-shadow: var(--ring);
+  transform: translateY(-1px);
+}
+
+/* Estados de validación opcionales (agrega .is-invalid o .is-valid al contenedor .alineacion si lo deseas) */
+.alineacion.is-invalid .fondo-formulario{
+  border-color: #ff4d4f;
+  box-shadow: 0 0 0 3px rgba(255,77,79,.25);
+}
+.alineacion.is-valid .fondo-formulario{
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34,197,94,.25);
+}
+.help-text{
+  font-size: 12px;
+  color: var(--c-muted);
+  margin-top: -4px;
+}
+
+/* Botón enviar */
+.texto-boton-formulario{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  min-width: 160px;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--c-txt);
+  background: linear-gradient(180deg, #1a1a1a, #0f0f0f);
+  border: 2px solid var(--c-accent);
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.texto-boton-formulario:hover{
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(255,0,0,.15);
+}
+
+.texto-boton-formulario:active{
+  transform: translateY(0) scale(.99);
+  filter: brightness(.95);
+}
+
+.texto-boton-formulario:disabled{
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Mensajes globales (éxito / error) si los necesitas */
+.form-alert{
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.form-alert.success{ border:1px solid #22c55e; color:#e9fdf0; background: rgba(34,197,94,.12); }
+.form-alert.error{ border:1px solid #ff4d4f; color:#fff1f0; background: rgba(255,77,79,.12); }
+
+/* Responsivo */
+@media (max-width: 720px){
+  .cuadro{ padding: 22px; }
+}
+
+@media (max-width: 480px){
+  .cuadro{
+    width: 92vw;
+    margin: 24px auto;
+    padding: 18px;
+  }
+  .texto-boton-formulario{
+    width: 100%;
+  }
+}

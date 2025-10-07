@@ -1,0 +1,491 @@
+/* ===========================
+   Base & Variables
+=========================== */
+:root {
+  --c-bg: #000;
+  /* negro */
+  --c-txt: #fff;
+  /* blanco */
+  --c-accent: red;
+  /* rojo */
+  --shadow: 16px 14px 20px #000000;
+  --inset-shadow: inset 16px 14px 20px #000000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+@font-face {
+  font-family: kayana;
+  src: url("Italianno-Regular.ttf");
+}
+
+/* Utilidad para sombras de texto repetida */
+.text-shadow {
+  text-shadow: 5px 5px 5px #000;
+}
+
+/* ===========================
+   Layout global
+=========================== */
+.fondo_pagina {
+  background-image: url(/static/Imagenes/Caps/GYM.jpg);
+  background-repeat: no-repeat;
+  z-index: 2;
+}
+
+
+/* ===========================
+   Barra de navegación
+=========================== */
+.barra_navegacion {
+  background-color: var(--c-bg);
+  display: flex;
+  justify-content: space-around;
+  padding: 50px;
+  border: double var(--c-accent) 10px;
+  border-radius: 10px;
+  gap: 0.5rem;
+}
+
+.texto_navegacion {
+  text-decoration: none;
+  color: var(--c-txt);
+  padding: 10px;
+  width: 150px;
+  font-size: 30px;
+  text-align: center;
+  background-color: transparent;
+  position: relative;
+  /* para que z-index tenga efecto */
+  z-index: 2;
+  text-shadow: 5px 5px 5px #000;
+}
+
+.texto_navegacion:hover {
+  color: var(--c-txt);
+  transform: scale(1.5);
+  transition: transform 0.5s;
+}
+
+/* Botón menú (modo móvil) */
+.btn_Menu {
+  display: none;
+}
+
+#btnMenu {
+  margin: 10px;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+}
+
+#btnMenu:hover {
+  transform: scale(1.2);
+  transition: transform 0.5s;
+}
+
+/* Mostrar/ocultar navbar alternativo */
+.navbar {
+  display: none;
+}
+
+.no_navbar {
+  display: flex;
+}
+
+/* ===========================
+   Tipografías y textos
+=========================== */
+.texto,
+.texto_columnas,
+.Boton_texto,
+.PERFIL_CONTENIDO h1,
+.PERFIL_CONTENIDO span,
+.PERFIL_CONTENIDO p {
+  color: var(--c-txt);
+  background-color: transparent;
+  text-align: center;
+  text-shadow: 5px 5px 5px #000;
+}
+
+.texto {
+  font-size: 50px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.texto_columnas {
+  font-size: 30px;
+}
+
+.Boton_texto {
+  text-decoration: none;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===========================
+   Grid de columnas
+=========================== */
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin: 50px;
+  padding: 30px;
+}
+
+.cuadro_columnas {
+  background-color: var(--c-bg);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--c-txt);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: solid var(--c-accent) 3px;
+}
+
+
+.textoDentroCuadro {
+  font-size: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  text-shadow: 5px 5px 5px #000;
+  color: white;
+}
+
+.cuadro_columnas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 95%;
+  width: 95%;
+  margin: auto;
+  background-color: var(--c-bg);
+  border-radius: 10px;
+  box-shadow: var(--inset-shadow);
+  pointer-events: none;
+}
+
+/* ===========================
+   Botones y enlaces grandes
+=========================== */
+.boton_contacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: solid var(--c-accent) 3px;
+  text-decoration: none;
+  background-color: var(--c-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 20px;
+  font: inherit;
+  color: var(--c-txt);
+}
+
+.boton_contacto:hover {
+  transform: scale(1.2);
+  transition: transform 0.5s;
+}
+
+.Imagen-BUTTON {
+  border: none;
+  color: var(--c-accent);
+  background: none;
+  cursor: pointer;
+}
+
+.Imagen-BUTTON:hover {
+  transform: scale(1.2);
+  transition: transform 0.5s;
+}
+
+.centrar {
+  display: flex;
+  justify-content: center;
+}
+
+/* ===========================
+   Imágenes
+=========================== */
+.tamaño_imagen {
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  height: 100px;
+  width: 100px;
+  color: var(--c-accent);
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+  text-align: center;
+  text-shadow: 5px 5px 5px #000;
+}
+
+.PERFIL_IMAGEN {
+  width: 40%;
+}
+
+.Imagen_perfil {
+  object-fit: cover;
+  width: 100%;
+  border: solid var(--c-accent) 5px;
+  border-radius: 50%;
+}
+
+.imagenCuadro {
+  display: flex;
+  justify-content: center;
+  color: var(--c-accent);
+}
+
+/* ===========================
+   Secciones y contenedores
+=========================== */
+.separaciones {
+  margin-top: 100px;
+}
+
+.cuadro {
+  padding: 20px;
+  margin: 100px 400px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: solid var(--c-accent) 5px;
+  color: var(--c-txt);
+  background-color: var(--c-bg);
+}
+
+.alineacion {
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+}
+
+.perfil {
+  display: flex;
+  margin: 50px auto 30px;
+  width: 80%;
+  gap: 50px;
+}
+
+.PERFIL_CONTENIDO {
+  background-color: var(--c-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: justify;
+  padding: 20px;
+  border-radius: 30px;
+  width: 60%;
+  border: solid var(--c-accent) 5px;
+  color: var(--c-txt);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  text-shadow: 5px 5px 5px #000;
+}
+
+.PERFIL_CONTENIDO h1 {
+  text-transform: uppercase;
+  font-size: 30px;
+}
+
+.PERFIL_CONTENIDO span {
+  text-transform: capitalize;
+  font-size: 25px;
+}
+
+.PERFIL_CONTENIDO p {
+  font-size: 20px;
+}
+
+.boton_acerca {
+  background-color: rgb(21, 21, 21);
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 10px;
+  border: solid var(--c-accent) 5px;
+  color: var(--c-txt);
+}
+
+.boton_acerca:hover {
+  transform: scale(1.1);
+  transition: transform 0.5s;
+}
+
+.Contenedor_acerca {
+  background-color: var(--c-bg);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  margin: 0 auto 30px;
+  border: 5px var(--c-accent) solid;
+  padding: 30px;
+  border-radius: 10px;
+  line-height: 1.5;
+  font-size: 20px;
+  width: 90%;
+  color: var(--c-txt);
+  position: relative;
+  z-index: 2;
+  text-shadow: 5px 5px 5px #000;
+}
+
+.textoDentroCuadro {
+  display: flex;
+  flex-direction: column;
+  font-size: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  text-shadow: 5px 5px 5px #000;
+}
+
+/* ===========================
+   Formulario
+=========================== */
+.texto-boton-formulario {
+  font-size: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  border: 1px var(--c-accent) solid;
+  padding: 5px;
+  background-color: rgba(28, 28, 28, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  color: var(--c-txt);
+  font-style: italic;
+}
+
+.texto_formulario {
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  color: var(--c-txt);
+}
+
+.fondo-formulario {
+  position: relative;
+  background-image: url(../Imagenes/vecteezy_ai-generated-exercise-machines-in-a-gym_37228850.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 5px;
+  color: var(--c-txt);
+}
+
+/* ===========================
+   Media Queries
+=========================== */
+
+/* <= 720px */
+@media (max-width: 720px) {
+  .texto {
+    text-align: center;
+  }
+
+  .decoracion {
+    font-size: 45px;
+  }
+
+  .columnas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 50px;
+    padding: 20px;
+  }
+
+  .boton_contacto {
+    font-size: 45px;
+    padding: 10px;
+  }
+}
+
+/* <= 480px */
+@media (max-width: 480px) {
+  .btn_Menu {
+    display: block;
+  }
+
+  .barra_navegacion {
+    flex-direction: column-reverse;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  #btnMenu {
+    margin: 10px;
+  }
+
+  .perfil {
+    flex-direction: column;
+    width: 95%;
+    gap: 30px;
+  }
+
+  .PERFIL_IMAGEN,
+  .PERFIL_CONTENIDO {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .PERFIL_CONTENIDO button {
+    margin-left: 30px;
+  }
+
+  .Boton_texto {
+    font-size: 25px;
+  }
+
+  .Margen {
+    margin: 10px;
+    padding: 10px;
+  }
+
+  .Contenedor_acerca {
+    width: 70%;
+    margin: 30px auto;
+  }
+
+  .boton_acerca {
+    margin-top: 20px;
+  }
+
+  .cuadro {
+    width: 80%;
+    margin: 20px auto;
+  }
+
+  .texto_formulario {
+    font-size: 10px;
+  }
+
+  .columnas {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+    margin: 0;
+  }
+}

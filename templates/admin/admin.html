@@ -1,0 +1,66 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+
+<div class="cerrarsesion">
+    <p class="iniciarsesion-cuenta"> HOLA!, {{ session['usuario'] }}</p>
+    <form action="{{ url_for('logout') }}" method="GET">
+        <button type="submit" class="btn-cerrar-sesion">
+            <p class="">Cerrar sesión</p>
+        </button>
+    </form>
+</div>
+
+
+
+<h1 class="Titulo-admin">Bienvenido al panel de administración.</h1>
+
+<div>
+    <div class="Admin-contenedor">
+        <div class="Admin-opcion">
+            <h2>Gestión de Proyectos</h2>
+            <p>Agregar, editar o eliminar proyectos en el portafolio.</p>
+            <a href="Admin_proyectos" class="btn-admin">Ir a Proyectos</a>
+        </div>
+        <div class="Admin-opcion">
+            <h2>Gestión de Información Personal</h2>
+            <p>Actualizar la información personal mostrada en el portafolio.</p>
+            <a href="Informacion_personal" class="btn-admin">Ir a Información</a>
+        </div>
+        <div class="Admin-opcion">
+            <h2>Gestión de Comentarios</h2>
+            <p>Revisar y gestionar los comentarios recibidos.</p>
+            <a href="comentarios" class="btn-admin">Ir a Comentarios</a>
+        </div>
+        <div class="Admin-opcion">
+            <h2>Gestión de Habilidades</h2>
+            <p>Agregar, editar o eliminar habilidades en el portafolio.</p>
+            <a href="skills" class="btn-admin">Ir a Habilidades</a>
+
+        </div>
+    </div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{%endblock %}
